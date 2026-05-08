@@ -1,0 +1,48 @@
+package com.spring.springcrud.Service.ServiceImpl;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.spring.springcrud.Entity.Employee;
+import com.spring.springcrud.Repository.EmployeeRepository;
+import com.spring.springcrud.Service.EmployeeService;
+
+@Service
+public class EmployeeServiceImpl{
+
+	@Autowired
+	private EmployeeRepository employeerepository;
+	
+	
+	public Employee saveEmployee(Employee employee)
+	{
+		return employeerepository.save(employee);
+	}
+	
+	
+	public List<Employee>getAllEmployees()
+	{
+		return employeerepository.findAll();
+	}
+	
+	public Employee getEmployeeId(Long id)
+	{
+		return employeerepository.findById(id)
+				.orElseThrow(()-> new RuntimeException("Data Id is not found"+id));
+	}
+	
+	public Employee editEmployee(Long id,Employee details)
+	{
+		Employee employee = employeerepository.findById(id)
+				.orElseThrow(()-> new RuntimeException("Employee Not found With Id: "+id));
+		employee.setFname(details.getFname());
+		employee.setLname(details.getLname());
+		employee.setEmail(details.getEmail());
+		employee.setMobile(details.getMobile());
+		employee.setAddess(details.getAddess());
+		
+		return employeerepository.save(employee);
+	}
+}

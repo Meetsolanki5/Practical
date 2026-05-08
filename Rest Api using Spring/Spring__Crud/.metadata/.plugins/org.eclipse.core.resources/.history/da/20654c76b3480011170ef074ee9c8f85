@@ -1,0 +1,5 @@
+package com.spring.springcrud.Entity;
+
+public class Employee {
+
+}

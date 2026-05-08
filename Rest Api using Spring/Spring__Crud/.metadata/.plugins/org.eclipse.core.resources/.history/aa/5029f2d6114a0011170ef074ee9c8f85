@@ -1,0 +1,11 @@
+package com.spring.springcrud.Controller;
+
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.persistence.SqlResultSetMappings;
+
+@RestController
+@SqlResultSetMappings
+public class EmployeeController {
+
+}

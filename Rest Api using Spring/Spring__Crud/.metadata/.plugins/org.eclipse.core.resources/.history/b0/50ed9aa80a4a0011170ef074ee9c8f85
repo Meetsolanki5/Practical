@@ -1,0 +1,10 @@
+package com.spring.springcrud.Service.ServiceImpl;
+
+import org.springframework.stereotype.Service;
+
+import com.spring.springcrud.Service.EmployeeService;
+
+@Service
+public class EmployeeServiceImpl implements EmployeeService{
+
+}

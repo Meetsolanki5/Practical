@@ -1,0 +1,21 @@
+package com.spring.springcrud.Service.ServiceImpl;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.spring.springcrud.Entity.Employee;
+import com.spring.springcrud.Repository.EmployeeRepository;
+import com.spring.springcrud.Service.EmployeeService;
+
+@Service
+public class EmployeeServiceImpl{
+
+	@Autowired
+	private EmployeeRepository employeerepository;
+	
+	
+	public Employee saveEmployee(Employee employee)
+	{
+		return employeerepository.save(employee);
+	}
+}
